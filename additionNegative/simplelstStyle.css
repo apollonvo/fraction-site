@@ -11,6 +11,7 @@ html, body {
 
 button {
     position: fixed;
+    color: blue;
     font-size: 1rem;
     width: 1em;
     height: 1em;
@@ -24,6 +25,8 @@ button {
     align-items: center;
     justify-content: center;
 
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
 
     &#right {
         right: 0;

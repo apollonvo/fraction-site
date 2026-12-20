@@ -35,6 +35,7 @@ window.addEventListener('keydown', (button) => {
 
 forward.addEventListener('click', stepForward)
 backward.addEventListener('click', stepBackward)
+window.addEventListener('click', stepForward)
 
 stepForward()
 
