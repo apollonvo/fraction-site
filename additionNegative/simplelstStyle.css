@@ -12,11 +12,11 @@ html, body {
 button {
     position: fixed;
     color: blue;
-    font-size: 1rem;
+    font-size: 2rem;
     width: 1em;
     height: 1em;
     border-radius: 0;
-    margin: 0.5em;
+    margin: 0.6em;
     bottom: 0;
     user-select: none;
 

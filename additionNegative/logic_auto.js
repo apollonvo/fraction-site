@@ -35,7 +35,6 @@ window.addEventListener('keydown', (button) => {
 
 forward.addEventListener('click', stepForward)
 backward.addEventListener('click', stepBackward)
-window.addEventListener('click', stepForward)
 
 stepForward()
 
@@ -43,6 +42,7 @@ function stepForward() {
     if (step < (data[excercise].length - 1)) {
         step++;
         container.insertAdjacentHTML("beforeend", data[excercise][step]);
+        
     } else if (excercise < (data.length - 1)) {
         excercise++;
         step = 0;
@@ -64,6 +64,7 @@ function stepBackward() {
             step = (data[excercise].length - 1);
             container.innerHTML = data[excercise].join("");
         };
+        event.preventDefault()
     };
 };
 
