@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>minusAdmin</title>
+    <style>
+        html, body {
+            background-color: black;
+            color: bisque;
+            font-size: 40px;
+        }
+        body div {
+            padding: 0.1rem 0.4rem;
+        }
+        .button {
+            position: relative;
+            top: 0em;
+            color: darkgreen;
+            font-size: 40px;
+            padding: 0.1em 0.3em;
+            background-color: orange;
+            border-radius: 0.4em;
+            border: none;
+            transition-duration: 0.1s;
+            transition-timing-function: ease-out;
+            transition-property: background-color, color, top;
+        }
+        .button:hover {
+            top: 0.05em;
+            background-color: rgb(186, 102, 0);
+            color: rgb(0, 198, 0);
+        }
+        .in {
+            background-color: rgba(0, 0, 0, 0);
+            color: crimson;
+            font-size: 40px;
+            width: 1ch;
+            height: 1em;
+            padding: 0em 0.1em;
+        }
+        .operator {
+            background-color: none;
+            color: crimson;
+            font-size: 40px;
+            padding: 0em 0.1em;
+        }
+        pre {
+            background-color: rgb(0, 183, 183);
+            border: 0.05em dashed rgb(255, 255, 255);
+            color: black;
+            font-size: 0.5rem;
+            border-radius: 0.1ch;
+            margin: 2%;
+            padding: 0 0.3em;
+            user-select: all;
+        }
+    </style>
+</head>
+<body>
+    <div id="output"></div>
+    <div>
+        <input type="text" inputmode="decimal" class="in" id="num1">
+        <span class="operator">+</span>
+        <input type="text" inputmode="decimal" class="in" id="num2">
+        <input type="button" value="OK" class="button" id="OKbutton">
+    </div>
+    <pre></pre>
+</body>
+
+<script>
+    const output = document.getElementById("output")
+        , codeOutput = document.getElementsByTagName("pre")[0]
+        , OK = document.getElementById("OKbutton")
+        , num1 = document.getElementById("num1")
+        , num2 = document.getElementById("num2")
+        , inputs = Array.from(document.getElementsByClassName("in"));
+    let val1 = 0
+      , val2 = 0
+      , total;
+
+    inputs.forEach((input) => {
+        input.addEventListener('input', () => resize(input));
+    });
+
+    inputs[0].focus();
+
+    function resize(input) {
+        const numbersOnly = input.value.replace(/[^0-9-.]/g, "");
+        if (input.value !== numbersOnly) {
+            input.value = numbersOnly;
+        };
+
+        const size = (input.value.length) + "ch";
+        input.style.width = size;
+    };
+
+    document.addEventListener('keydown', (button) => {
+        if (button.code === "ArrowRight") {
+            const curFocus = inputs.indexOf(document.activeElement);
+            if (curFocus !== -1) {
+                inputs[curFocus + 1].focus();
+            };
+        } else if (button.code === "ArrowLeft") {
+            const curFocus = inputs.indexOf(document.activeElement);
+            if (curFocus !== -1) {
+                inputs[curFocus - 1].focus();
+            };
+        } else if (button.code === "KeyF") {
+            inputs[0].focus();
+        } else if (button.code === "Enter") {
+            calculate()
+            inputs[0].focus()
+        };
+    });
+    num1.value = ""
+    num2.value = ""
+    
+    OK.addEventListener("click", calculate)
+    function calculate() {
+        val1 = parseFloat(num1.value);
+        val2 = parseFloat(num2.value);
+        total = val1 + val2
+        if (total !== NaN) {
+            output.innerText = total
+            codeOutput.insertAdjacentText(
+                'beforeend', `[\`<span class="step">(−${val1}) + (−${val2}) = </span>\`,` +
+                `\n\`<span class="step">−${val1} − ${val2} = </span>\`,` +
+                `\n\`<span class="step">−${total}</span>\`],\n`
+            );
+        };
+        inputs.forEach((input) => {
+            input.value = "";
+        });
+    };
+</script>
+
+</html>
