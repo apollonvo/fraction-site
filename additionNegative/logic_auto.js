@@ -21,7 +21,7 @@ if (From) {
             if (val2 === 0) {val2--}
             total = val1 + val2;
             data.push(
-                [`<span class="step">(+${val1}) + (−${Math.abs(val2)}) = </span>`,
+                [`<span class="step">${val1} + (−${Math.abs(val2)}) = </span>`,
                 `<span class="step">${val1} − ${Math.abs(val2)} = </span>`,
                 `<span class="step">${total}</span>`],
             );
@@ -29,7 +29,7 @@ if (From) {
             val2 = random(1, upTo);
             total = val1 + val2;
             data.push(
-                [`<span class="step">(−${Math.abs(val1)}) + (+${val2}) = </span>`,
+                [`<span class="step">(−${Math.abs(val1)}) + ${val2} = </span>`,
                 `<span class="step">−${Math.abs(val1)} + ${val2} = </span>`,
                 `<span class="step">${total}</span>`],
             );
