@@ -2,6 +2,7 @@ html, body {
     background-color: black;
     color:bisque;
     font-size: 40px;
+    font-family: "JetBrains Mono", "Fira Code", "IBM Plex Mono", monospace;
     padding: 0.1rem
 }
 .step {
@@ -11,11 +12,11 @@ html, body {
 
 button {
     position: fixed;
-    color: blue;
+    background-color: rgba(0, 0, 0, 0);
     font-size: 2rem;
     width: 1em;
     height: 1em;
-    border-radius: 0;
+    border-width: 0;
     margin: 0.6em;
     bottom: 0;
     user-select: none;
@@ -33,5 +34,11 @@ button {
     }
     &#left {
         right: 1.5em;
+    }
+}
+
+@media (hover: hover) {
+    button:hover {
+        filter: brightness(.75)
     }
 }
