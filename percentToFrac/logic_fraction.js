@@ -50,8 +50,7 @@ for (let i = 0; i < excercises; i++) {
 };
 
 function random(from, to) {
-    const absoluteRange = Math.abs(from) + Math.abs(to)
-    const number = Math.floor((Math.random() * absoluteRange) + from);
+    const number = Math.floor((Math.random() * to) + from);
     return number;
 };
 
